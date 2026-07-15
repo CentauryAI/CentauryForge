@@ -1,0 +1,63 @@
+#!/usr/bin/env sh
+# centaury — the Centaury Forge stage harness.
+# Tracks which of the four playbook stages a startup is in, in a per-project
+# .centaury/state.json. The SessionStart and UserPromptSubmit hooks read it to
+# tailor context and guardrails. On PATH automatically while the plugin is
+# enabled (ships in bin/).
+set -eu
+
+DIR="${CENTAURY_DIR:-$PWD/.centaury}"
+STATE="$DIR/state.json"
+
+usage() {
+  cat <<'EOF'
+centaury — founder stage harness for Centaury Forge
+
+usage:
+  centaury stage                 show current stage
+  centaury stage <idea|mvp|launch|scale>   set current stage
+  centaury status                one-line status
+  centaury path                  print the state file path
+
+The four stages (Anthropic's Founder's Playbook):
+  idea    validate a real problem before building
+  mvp     smallest working product → evidence of product-market fit
+  launch  repeatable growth + hardened, founder-independent operations
+  scale   systematic growth + a defensible moat
+EOF
+}
+
+read_stage() {
+  [ -f "$STATE" ] || return 0
+  sed -n 's/.*"stage"[[:space:]]*:[[:space:]]*"\([a-z]*\)".*/\1/p' "$STATE" | head -1
+}
+
+now() { date -u +%Y-%m-%dT%H:%M:%SZ 2>/dev/null || echo "unknown"; }
+
+cmd="${1:-status}"
+case "$cmd" in
+  stage)
+    new="${2:-}"
+    if [ -z "$new" ]; then
+      echo "current stage: $(read_stage || true)"; echo "${new:-}" >/dev/null
+      [ -f "$STATE" ] || echo "(unset — run: centaury stage idea)"
+      exit 0
+    fi
+    case "$new" in
+      idea|mvp|launch|scale) ;;
+      *) echo "invalid stage: $new" >&2; usage; exit 1 ;;
+    esac
+    mkdir -p "$DIR"
+    printf '{\n  "stage": "%s",\n  "updated": "%s"\n}\n' "$new" "$(now)" > "$STATE"
+    echo "stage set to: $new  →  $STATE" ;;
+  status)
+    s=$(read_stage || true)
+    echo "Centaury Forge — stage: ${s:-unset}"
+    [ -n "${s:-}" ] || echo "start with: centaury stage idea   (or /centaury-forge:centaury)" ;;
+  path)
+    echo "$STATE" ;;
+  -h|--help|help)
+    usage ;;
+  *)
+    echo "unknown command: $cmd" >&2; usage; exit 1 ;;
+esac

@@ -1,0 +1,39 @@
+{
+  "name": "centaury-forge",
+  "version": "0.1.0",
+  "description": "The AI-native founder's operating system for Claude Code — Anthropic's Founder's Playbook as stage-aware skills, agents, commands, and hooks.",
+  "bin": {
+    "centaury-forge": "bin/centaury-forge-install.js"
+  },
+  "scripts": {
+    "install-plugin": "node bin/centaury-forge-install.js install"
+  },
+  "keywords": [
+    "claude-code",
+    "claude-code-plugin",
+    "startup",
+    "founder",
+    "ai-native",
+    "product-market-fit",
+    "playbook"
+  ],
+  "author": "Centaury",
+  "license": "MIT",
+  "homepage": "https://github.com/Solar2004/centaury-forge",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Solar2004/centaury-forge.git"
+  },
+  "files": [
+    "bin",
+    ".claude-plugin",
+    "skills",
+    "agents",
+    "commands",
+    "hooks",
+    "scripts",
+    "docs",
+    "README.md",
+    "LICENSE"
+  ]
+}

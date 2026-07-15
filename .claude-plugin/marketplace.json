@@ -1,0 +1,22 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "centaury",
+  "version": "0.1.0",
+  "description": "Centaury — AI-native founder tooling for Claude Code.",
+  "metadata": {
+    "description": "Centaury — AI-native founder tooling for Claude Code."
+  },
+  "owner": {
+    "name": "Solar2004",
+    "url": "https://github.com/Solar2004"
+  },
+  "plugins": [
+    {
+      "name": "centaury-forge",
+      "source": ".",
+      "description": "The AI-native founder's operating system: the Founder's Playbook as stage-aware skills, agents, commands, and hooks.",
+      "category": "productivity",
+      "homepage": "https://github.com/Solar2004/centaury-forge"
+    }
+  ]
+}

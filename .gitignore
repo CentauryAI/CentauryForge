@@ -1,0 +1,4 @@
+node_modules/
+.centaury/
+*.log
+.DS_Store
